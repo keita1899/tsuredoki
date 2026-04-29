@@ -1,0 +1,55 @@
+name: 不具合報告
+description: 不具合を記録する
+title: ""
+labels:
+  - bug
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 概要
+      description: 何が起きているかを簡潔に書いてください。
+      placeholder: 例: LINEログイン後にマイページへ遷移しない
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      description: 再現手順を順番に書いてください。
+      placeholder: |
+        1. ログイン画面を開く
+        2. LINEログインを実行する
+        3. コールバック後にトップへ戻る
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待する動作
+      placeholder: 例: 認証後にマイページへ遷移する
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 実際の動作
+      placeholder: 例: ログイン済みだがトップページへ戻ってしまう
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: 環境
+      description: ブラウザ、OS、対象環境、対象ブランチなどを書いてください。
+      placeholder: 例: macOS / Chrome / local docker compose / main
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: ログ、スクリーンショット、関連 issue などがあれば記載してください。
