@@ -16,18 +16,42 @@
 
 ## 2. 技術構成
 
-| レイヤー | 技術 | 役割 |
-|---------|------|------|
+### フロントエンド
+
+| 項目 | 技術 | 役割 |
+|------|------|------|
 | フロントエンド | Next.js (React) | SPA / LPはSSG |
+| パッケージ管理 | pnpm | 依存管理、高速な install、lockfile の再現性確保 |
+| 静的解析・整形 | Biome | lint / format を一元管理 |
+| 単体テスト | Vitest + Testing Library | React コンポーネント、hooks、ユーティリティ検証 |
+
+### バックエンド
+
+| 項目 | 技術 | 役割 |
+|------|------|------|
 | バックエンド | Rails (APIモード) | API・スコア計算・バッチ処理・通知 |
-| DB | PostgreSQL | データ永続化 |
-| キュー | Redis + Sidekiq | バッチ処理・通知ジョブ |
+| 静的解析 | RuboCop | Ruby / Rails の規約統一 |
+| テスト | RSpec | API、Model、Service、ジョブの検証 |
 | 認証 | next-auth (Auth.js) + LINE Login | OAuth認証フロー |
 | 認証トークン | JWT (jwt gem) | Rails APIの認証 |
+
+### データ・外部連携
+
+| 項目 | 技術 | 役割 |
+|------|------|------|
+| DB | PostgreSQL | データ永続化 |
+| キュー | Redis + Sidekiq | バッチ処理・通知ジョブ |
 | 通知 | LINE Messaging API | アプリからの一方向プッシュ通知 |
 | 天気データ | OpenWeatherMap等 | 天気・気温・風速・風向き・気圧・波の高さ |
 | 潮汐 | 自前計算 | 海上保安庁の調和定数を使い調和解析で算出 |
-| インフラ | Docker Compose | 開発環境の統一 |
+
+### 開発基盤・運用
+
+| 項目 | 技術 | 役割 |
+|------|------|------|
+| インフラ | Docker | 開発環境の統一 |
+| E2Eテスト | Playwright | 主要ユーザーフローの動作確認 |
+| CI | GitHub Actions | テスト・Lint自動実行 |
 | デプロイ | Vercel + Render | Next.js / Rails + PostgreSQL + Redis |
 
 ### 技術選定理由（Next.js）
@@ -48,7 +72,7 @@
 ### Docker Compose構成
 ```
 services:
-  web:        # Rails API
+  api:        # Rails API
   frontend:   # Next.js
   db:         # PostgreSQL
   redis:      # Sidekiq用
@@ -260,7 +284,7 @@ notifications
 | 高 | スコア計算ロジック（Model/Service） | RSpec |
 | 中 | バッチ処理・APIエンドポイント | RSpec |
 | 中 | 主要フローのE2E（アラート作成等） | Playwright |
-| 低 | ロジックを持つコンポーネント単体 | Jest + Testing Library |
+| 低 | ロジックを持つコンポーネント単体 | Vitest + Testing Library |
 
 ---
 
@@ -275,43 +299,44 @@ notifications
 
 ## 11. 実装手順
 
-### Phase 1: 基盤
-1. Railsプロジェクト作成（APIモード）
-2. Next.jsプロジェクト作成（Tailwind設定）
-3. Docker Compose構成（Rails, Next.js, PostgreSQL, Redis）
-4. DB設計・マイグレーション（全テーブル）
-5. LINEログイン実装（next-auth + Rails JWT発行）
+### Phase 1: 環境構築
+1. Docker Compose構成（Rails, Next.js, PostgreSQL, Redis）
+2. Railsプロジェクト作成（APIモード）
+3. Next.jsプロジェクト作成（Tailwind設定）
 
-### Phase 2: データ・登録フロー
-6. シードデータ投入（魚種5種・釣り方・プリセット）
-7. 釣り場登録（マップ検索・ピン打ち）
-8. アラート作成フロー（釣り場→魚種→釣り方→条件設定→保存）
+### Phase 2: 認証
+4. LINEログイン実装（next-auth + Rails JWT発行）
 
-### Phase 3: スコア計算
-9. 潮汐の自前計算（調和定数による調和解析）
-10. 天気APIからデータ取得（天気・気温・風速・風向き・気圧・波）
-11. スコア計算ロジック実装（加重平均・除外条件）
-12. スコア計算のRSpecを書く
+### Phase 3: データ・登録フロー
+5. 釣り場登録（マップ検索・ピン打ち）
+6. アラート作成フロー（釣り場→魚種→釣り方→条件設定→保存）
+7. シードデータ投入（魚種5種・釣り方・プリセット）
 
-### Phase 4: スコア表示
-13. マイページ（アラート一覧・数日分のスコア）
-14. スコア内訳表示（レーダーチャート等）
-15. カレンダーヒートマップ
+### Phase 4: スコア計算
+8. 潮汐の自前計算（調和定数による調和解析）
+9. 天気APIからデータ取得（天気・気温・風速・風向き・気圧・波）
+10. スコア計算ロジック実装（加重平均・除外条件）
+11. スコア計算のRSpecを書く
 
-### Phase 5: 通知
-16. Sidekiq + Redis セットアップ
-17. LINE Messaging API連携
-18. バッチジョブ実装（日次: スコア計算→閾値判定→LINE通知）
-19. 通知設定（タイミング・曜日フィルタ）
-20. 通知履歴
+### Phase 5: スコア表示
+12. マイページ（アラート一覧・数日分のスコア）
+13. スコア内訳表示（レーダーチャート等）
+14. カレンダーヒートマップ
 
-### Phase 6: 深掘り・仕上げ
-21. スコアシミュレーション（スライダーでリアルタイム変動）
-22. 複数アラート比較
-23. マップにスコアバッジ表示
-24. E2Eテスト（Playwright）
-25. LP・静的ページ（利用規約等）
-26. README整備
+### Phase 6: 通知
+15. Sidekiq + Redis セットアップ
+16. LINE Messaging API連携
+17. バッチジョブ実装（日次: スコア計算→閾値判定→LINE通知）
+18. 通知設定（タイミング・曜日フィルタ）
+19. 通知履歴
+
+### Phase 7: 深掘り・仕上げ
+20. スコアシミュレーション（スライダーでリアルタイム変動）
+21. 複数アラート比較
+22. マップにスコアバッジ表示
+23. E2Eテスト（Playwright）
+24. LP・静的ページ（利用規約等）
+25. README整備
 
 ---
 
