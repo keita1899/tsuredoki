@@ -64,7 +64,7 @@ docker compose run --rm frontend pnpm build
 ### Redis 疎通確認
 
 ```bash
-docker compose exec redis redis-cli ping
+docker compose exec redis sh -c 'redis-cli -a "$REDIS_PASSWORD" ping'
 ```
 
 `PONG` が返れば Redis は起動しています。
@@ -100,3 +100,5 @@ cp .env.example .env
 ```
 
 API キー、LINE 認証情報、JWT シークレット、`.env` はコミットしないでください。
+
+`DEFAULT_FROM_EMAIL` には通知メールの送信元として使えるメールアドレスを指定します。例: `no-reply@example.com`

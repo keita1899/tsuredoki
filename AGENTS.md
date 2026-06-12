@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## プロジェクト構成とモジュール配置
-このリポジトリは現在、実装前提ではなく要件整理が中心です。主な参照先は [docs/requirements.md](/Users/keita/src/portfolio/tsuredoki/docs/requirements.md) で、機能範囲、技術構成、実装フェーズを定義しています。
+このリポジトリは [docs/requirements.md](docs/requirements.md) で、機能範囲、技術構成、実装フェーズを定義しています。
 
 アプリを scaffold する際は、要件に沿って次の構成を基本にしてください。
 - `docs/`: 要件定義、設計メモ、運用ドキュメント
@@ -12,11 +12,11 @@
 モジュールは小さく責務を絞って保ち、スコア計算や通知条件などのドメインロジックを controller や UI に直接書かないでください。
 
 ## ビルド・テスト・開発コマンド
-現時点では実行可能なアプリ本体はまだコミットされていません。各サービスが追加されたら、以下の想定コマンドを基準に運用します。
+現在は `frontend/`、`api/`、`docker-compose.yml` の scaffold が追加されています。サービスの起動や検証は以下のコマンドを基準に運用します。
 - `docker compose up`: Next.js、Rails、PostgreSQL、Redis をまとめて起動
 - `docker compose exec api bundle exec rspec`: Rails のテストを実行
-- `docker compose exec frontend npm run test`: フロントエンドの単体テストを実行
-- `docker compose exec frontend npm run lint`: フロントエンドの lint を実行
+- `docker compose exec frontend pnpm test:run`: フロントエンドの単体テストを実行
+- `docker compose exec frontend pnpm lint`: フロントエンドの lint を実行
 
 新しいスクリプトやコマンドを追加した場合は、このガイドも同じ変更で更新してください。
 

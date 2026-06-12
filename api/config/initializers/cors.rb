@@ -7,7 +7,7 @@
 
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
-    origins ENV.fetch("FRONTEND_ORIGIN", "http://localhost:3002")
+    origins Rails.env.development? ? "http://localhost:3002" : ENV.fetch("FRONTEND_ORIGIN")
 
     resource "*",
              headers: :any,

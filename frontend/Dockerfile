@@ -22,7 +22,12 @@ RUN apt-get update \
     libxrandr2 \
   && rm -rf /var/lib/apt/lists/*
 
-RUN corepack enable && corepack prepare pnpm@10.33.2 --activate
+RUN npm install -g pnpm@10.33.2
+
+RUN mkdir -p /app /pnpm \
+  && chown -R node:node /app /home/node /pnpm
+
+USER node
 
 RUN pnpm dlx playwright@1.60.0 install chromium
 

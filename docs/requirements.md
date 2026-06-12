@@ -49,7 +49,7 @@
 
 | 項目 | 技術 | 役割 |
 |------|------|------|
-| インフラ | Docker | 開発環境の統一 |
+| インフラ | Docker Compose | 開発環境の統一 |
 | E2Eテスト | Playwright | 主要ユーザーフローの動作確認 |
 | CI | GitHub Actions | テスト・Lint自動実行 |
 | デプロイ | Vercel + Render | Next.js / Rails + PostgreSQL + Redis |

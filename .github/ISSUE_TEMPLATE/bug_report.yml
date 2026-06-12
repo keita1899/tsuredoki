@@ -9,7 +9,7 @@ body:
     attributes:
       label: 概要
       description: 何が起きているかを簡潔に書いてください。
-      placeholder: 例: LINEログイン後にマイページへ遷移しない
+      placeholder: "例: LINEログイン後にマイページへ遷移しない"
     validations:
       required: true
 
@@ -29,7 +29,7 @@ body:
     id: expected
     attributes:
       label: 期待する動作
-      placeholder: 例: 認証後にマイページへ遷移する
+      placeholder: "例: 認証後にマイページへ遷移する"
     validations:
       required: true
 
@@ -37,7 +37,7 @@ body:
     id: actual
     attributes:
       label: 実際の動作
-      placeholder: 例: ログイン済みだがトップページへ戻ってしまう
+      placeholder: "例: ログイン済みだがトップページへ戻ってしまう"
     validations:
       required: true
 
@@ -46,7 +46,7 @@ body:
     attributes:
       label: 環境
       description: ブラウザ、OS、対象環境、対象ブランチなどを書いてください。
-      placeholder: 例: macOS / Chrome / local docker compose / main
+      placeholder: "例: macOS / Chrome / local docker compose / main"
 
   - type: textarea
     id: notes

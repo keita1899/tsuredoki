@@ -9,7 +9,7 @@ body:
     attributes:
       label: 概要
       description: 何を実現したいかを簡潔に書いてください。
-      placeholder: 例: アラート作成時に魚種プリセットを候補表示したい
+      placeholder: "例: アラート作成時に魚種プリセットを候補表示したい"
     validations:
       required: true
 
@@ -18,7 +18,7 @@ body:
     attributes:
       label: 背景・目的
       description: なぜ必要か、どの課題を解決するかを書いてください。
-      placeholder: 例: 条件設定の初期値が分かりづらく、入力ハードルが高い
+      placeholder: "例: 条件設定の初期値が分かりづらく、入力ハードルが高い"
     validations:
       required: true
 
@@ -27,7 +27,7 @@ body:
     attributes:
       label: 想定スコープ
       description: 対象画面、API、モデル、通知など影響範囲を書いてください。
-      placeholder: 例: frontend の条件設定画面、Rails の presets API
+      placeholder: "例: frontend の条件設定画面、Rails の presets API"
 
   - type: textarea
     id: acceptance
