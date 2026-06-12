@@ -1,0 +1,48 @@
+name: 機能追加
+description: 新機能や改善案を記録する
+title: ""
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 概要
+      description: 何を実現したいかを簡潔に書いてください。
+      placeholder: "例: アラート作成時に魚種プリセットを候補表示したい"
+    validations:
+      required: true
+
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景・目的
+      description: なぜ必要か、どの課題を解決するかを書いてください。
+      placeholder: "例: 条件設定の初期値が分かりづらく、入力ハードルが高い"
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: 想定スコープ
+      description: 対象画面、API、モデル、通知など影響範囲を書いてください。
+      placeholder: "例: frontend の条件設定画面、Rails の presets API"
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 完了条件
+      description: 完了とみなす条件を箇条書きで書いてください。
+      placeholder: |
+        - プリセットを一覧表示できる
+        - 選択後に条件初期値へ反映される
+        - 主要フローのテストを追加する
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: 関連要件、UIメモ、参考リンクなどがあれば記載してください。
